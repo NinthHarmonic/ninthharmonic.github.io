@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overtone · Versions &amp; Components for Jira Cloud</title>
+  <meta name="description" content="Keep Jira versions and components aligned across projects. One source, up to ten targets, and a field-level preview before every write. Built on Atlassian Forge with no external egress.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090B0E">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../apps/overtone/" aria-label="Overtone overview">
+        <img src="../../assets/app-icon.svg" alt="" width="34" height="34">
+        <span class="sub">Ninth Harmonic</span><span class="slash">/</span><span data-app>Overtone</span>
+      </a>
+      <nav class="nav" aria-label="Overtone">
+        <a href="../../apps/overtone/" aria-current="page">Overview</a>
+        <a href="../../apps/overtone/docs/">Admin guide</a>
+        <a href="../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../apps/overtone/support/">Support</a>
+        <a href="../../apps/overtone/terms/">Terms</a>
+        <a class="nav-ext" href="../../">← ninthharmonic.dev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero">
+      <div class="container app-hero-grid">
+        <div>
+          <span class="eyebrow">Ninth Harmonic · CH 01 · Jira Cloud app</span>
+          <div class="app-id">
+            <img src="../../assets/app-icon.svg" alt="Overtone app icon" data-app-alt width="64" height="64">
+            <div>
+              <h1 data-app>Overtone</h1>
+              <div class="for">Versions &amp; Components for Jira Cloud</div>
+            </div>
+          </div>
+          <p class="lead">
+            Keep release dates and Jira components aligned across projects and project categories. Choose one source, preview every field-level change, exclude exceptions, and repair drift on demand.
+          </p>
+          <div class="callout-inline">
+            <strong>Strict one-way sync, reviewed before it runs.</strong> New rules are saved paused. Activation and manual repairs each require a fresh, single-use preview, and the app has no Jira delete or merge methods.
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="docs/">Read the admin guide <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="support/">Contact support</a>
+          </div>
+          <p style="margin:18px 0 0"><span class="status">Marketplace listing in preparation</span></p>
+        </div>
+
+        <div class="preview" role="region" aria-label="Illustrative sync preview with synthetic data">
+          <div class="preview-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Preview · CORE → 3 targets</span>
+            <span class="note">Synthetic data</span>
+          </div>
+          <div class="preview-sum">
+            <div>Update<b>1</b></div>
+            <div>Create<b>1</b></div>
+            <div>Conflict<b>1</b></div>
+            <div>Excluded<b>1</b></div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="diff">
+              <thead>
+                <tr><th>Target</th><th>Item</th><th class="hide-sm">Change</th><th>Outcome</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">MOBILE</td>
+                  <td>Version 2026.3</td>
+                  <td class="hide-sm mono"><span class="from">releaseDate 03-02</span><span class="arrow">→</span><span class="to">03-16</span></td>
+                  <td><span class="chip chip-update">Update</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">WEB</td>
+                  <td>Version 2026.3</td>
+                  <td class="hide-sm mono"><span class="to">new version, released: false</span></td>
+                  <td><span class="chip chip-create">Create</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">WEB</td>
+                  <td>Component Payments</td>
+                  <td class="hide-sm mono"><span class="to">same name exists, not linked</span></td>
+                  <td><span class="chip chip-skip">Conflict · skipped</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">LEGACY</td>
+                  <td>—</td>
+                  <td class="hide-sm mono"><span class="muted">excluded by rule</span></td>
+                  <td><span class="chip chip-excl">Excluded</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="idx">01 / HOW IT WORKS</span>
+            <h2 class="h2">Choose, preview, <span class="dim">repair.</span></h2>
+          </div>
+          <p>A preview lists every target project, the field that would change and any conflict. <strong>Skip if exists</strong> protects unrelated same-name items by default; linking an existing item is an explicit, reviewed choice.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="n">01 · CHOOSE</span>
+            <h3>One source, up to ten targets</h3>
+            <p>Pick targets directly or by project category. Exclude projects and filter names with plain text.</p>
+          </li>
+          <li>
+            <span class="n">02 · PREVIEW</span>
+            <h3>Field-level differences</h3>
+            <p>See each target, changed field and conflict. Same-name items stay independent unless you link them.</p>
+          </li>
+          <li>
+            <span class="n">03 · REPAIR</span>
+            <h3>Queued, cancellable jobs</h3>
+            <p>Track job progress, pause a rule or cancel queued work, and review every outcome in the audit log.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="idx">02 / SPECIFICATION</span>
+            <h2 class="h2">Limits, stated up front.</h2>
+          </div>
+          <p>Native to Atlassian Forge: functions, UI Kit, queues and Forge-hosted storage. Three scopes — <code>read:jira-work</code>, <code>manage:jira-project</code>, <code>storage:app</code> — and no customer API tokens.</p>
+        </div>
+        <dl class="spec-grid">
+          <div><dt>Platform</dt><dd>Atlassian Forge</dd></div>
+          <div><dt>External domains</dt><dd>0 declared</dd></div>
+          <div><dt>Direction</dt><dd>Source → targets</dd></div>
+          <div><dt>Targets per rule</dt><dd>Up to 10</dd></div>
+          <div><dt>Rules per site</dt><dd>Up to 25</dd></div>
+          <div><dt>Preview size</dt><dd>250 item × target pairs</dd></div>
+          <div><dt>Preview validity</dt><dd>10 min · single use</dd></div>
+          <div><dt>Jira scopes</dt><dd>3</dd></div>
+          <div><dt>Audit log</dt><dd>100 recent entries</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Support">
+      <div class="strip">
+        <div>
+          <span class="idx">03 / SUPPORT</span>
+          <h2 class="h2" style="margin-top:12px">Talk to a person.</h2>
+          <p>Private email support. No public issue tracker for site-specific questions.</p>
+        </div>
+        <div><div class="lbl">Email</div><div class="val"><a href="mailto:support@ninthharmonic.dev">support@ninthharmonic.dev</a></div></div>
+        <div><div class="lbl">Hours</div><div class="val">Mon–Fri, 9 AM–5 PM Pacific</div></div>
+        <div><div class="lbl">Response target</div><div class="val">Within 2 business days</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo.svg" alt="" width="26" height="26">
+        <div>
+          <p><span data-app>Overtone</span> is built by <a href="../../">Ninth Harmonic</a>, an independent developer; not affiliated with or endorsed by Atlassian. Atlassian and Jira are trademarks of Atlassian Pty Ltd. © 2026 Ninth Harmonic.</p>
+          <p class="footer-note">No cookies · No analytics · No third-party requests · Static pages</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../../apps/overtone/docs/">Admin guide</a>
+        <a href="../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../apps/overtone/support/">Support</a>
+        <a href="../../apps/overtone/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

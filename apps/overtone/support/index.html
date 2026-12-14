@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Overtone</title>
+  <meta name="description" content="Private email support for Overtone: hours, response targets, and how to stop unexpected changes.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090B0E">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="preload" href="../../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script src="../../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../apps/overtone/" aria-label="Overtone overview">
+        <img src="../../../assets/app-icon.svg" alt="" width="34" height="34">
+        <span class="sub">Ninth Harmonic</span><span class="slash">/</span><span data-app>Overtone</span>
+      </a>
+      <nav class="nav" aria-label="Overtone">
+        <a href="../../../apps/overtone/">Overview</a>
+        <a href="../../../apps/overtone/docs/">Admin guide</a>
+        <a href="../../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../../apps/overtone/support/" aria-current="page">Support</a>
+        <a href="../../../apps/overtone/terms/">Terms</a>
+        <a class="nav-ext" href="../../../">← ninthharmonic.dev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <span class="eyebrow">Help</span>
+        <h1>Support</h1>
+        <p class="page-meta">Private email support for <span data-app>Overtone</span> on Jira Cloud</p>
+      </div>
+    </div>
+
+    <div class="container doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#stop">Stop changes now</a></li>
+          <li><a href="#include">What to include</a></li>
+          <li><a href="#exclude">What to leave out</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="contact">Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="lbl">Email support</div>
+            <div class="val"><a href="mailto:support@ninthharmonic.dev">support@ninthharmonic.dev</a></div>
+            <div class="sub">Questions, setup help and bug reports</div>
+          </div>
+          <div class="contact-card">
+            <div class="lbl">Urgent &amp; security</div>
+            <div class="val"><a href="mailto:admin@ninthharmonic.dev">admin@ninthharmonic.dev</a></div>
+            <div class="sub">Start the subject with <code>[URGENT]</code> or <code>[SECURITY]</code></div>
+          </div>
+          <div class="contact-card">
+            <div class="lbl">Hours</div>
+            <div class="val">Monday – Friday</div>
+            <div class="sub">9:00 AM – 5:00 PM Pacific Time (US), excluding US federal holidays</div>
+          </div>
+          <div class="contact-card">
+            <div class="lbl">Response target</div>
+            <div class="val">Within 2 business days</div>
+            <div class="sub">We don't use a public issue tracker for site-specific support</div>
+          </div>
+        </div>
+
+        <h2 id="stop">Need to stop unexpected changes?</h2>
+        <div class="callout callout-warn">
+          <p>Open <strong>Jira administration → Apps → <span data-app>Overtone</span></strong>, <strong>Pause</strong> the affected rule and <strong>Cancel</strong> any running jobs. Then review Jira before restarting. An in-flight request may still complete, and the app does not automatically undo changes that were already applied.</p>
+        </div>
+
+        <h2 id="include">What to include</h2>
+        <ul>
+          <li>The approximate <strong>UTC time</strong> of the event or job</li>
+          <li>The action you were taking, such as preview, activation, manual sync or a source edit</li>
+          <li>The <strong>job status</strong>, and the <strong>Jira HTTP status</strong> if one is shown</li>
+          <li>Whether the projects are <strong>company-managed</strong> or <strong>team-managed</strong></li>
+          <li>What you expected and what happened, using anonymous project labels such as "Project A → Project B"</li>
+        </ul>
+
+        <h2 id="exclude">What to leave out</h2>
+        <p>
+          Don't send API tokens, credentials, user identifiers, issue text or customer data. Redact screenshots before attaching them.
+        </p>
+        <p>
+          Many questions are answered in the <a href="../docs/">administrator guide</a>. Retention of support email is described in the <a href="../privacy/#website">privacy policy</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../../../assets/logo.svg" alt="" width="26" height="26">
+        <div>
+          <p><span data-app>Overtone</span> is built by <a href="../../../">Ninth Harmonic</a>, an independent developer; not affiliated with or endorsed by Atlassian. Atlassian and Jira are trademarks of Atlassian Pty Ltd. © 2026 Ninth Harmonic.</p>
+          <p class="footer-note">No cookies · No analytics · No third-party requests · Static pages</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../../../apps/overtone/docs/">Admin guide</a>
+        <a href="../../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../../apps/overtone/support/">Support</a>
+        <a href="../../../apps/overtone/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

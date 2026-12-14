@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator guide · Overtone</title>
+  <meta name="description" content="How to set up and operate Overtone: first sync, ongoing operation, limits, pausing and troubleshooting.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090B0E">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="preload" href="../../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script src="../../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../apps/overtone/" aria-label="Overtone overview">
+        <img src="../../../assets/app-icon.svg" alt="" width="34" height="34">
+        <span class="sub">Ninth Harmonic</span><span class="slash">/</span><span data-app>Overtone</span>
+      </a>
+      <nav class="nav" aria-label="Overtone">
+        <a href="../../../apps/overtone/">Overview</a>
+        <a href="../../../apps/overtone/docs/" aria-current="page">Admin guide</a>
+        <a href="../../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../../apps/overtone/support/">Support</a>
+        <a href="../../../apps/overtone/terms/">Terms</a>
+        <a class="nav-ext" href="../../../">← ninthharmonic.dev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <span class="eyebrow">Documentation · <span data-app>Overtone</span></span>
+        <h1>Administrator guide</h1>
+        <p class="page-meta">For Jira Cloud administrators<span class="sep">/</span>Versions &amp; Jira components<span class="sep">/</span>One site, one direction</p>
+      </div>
+    </div>
+
+    <div class="container doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#first-sync">First sync</a></li>
+          <li><a href="#ongoing">Ongoing operation</a></li>
+          <li><a href="#limits">Limits &amp; scope</a></li>
+          <li><a href="#stopping">Pausing &amp; removing</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="before">Before you start</h2>
+        <p>
+          Use one Jira Cloud project as the source of release and Jira component metadata for other projects on the same site. Start with a test project.
+        </p>
+        <div class="callout callout-warn">
+          <p><strong>Anyone with permission to edit the source can cause changes in the selected targets through the app.</strong> Review project visibility before copying descriptions or component leads. Copied metadata becomes visible under each target project's permissions.</p>
+        </div>
+
+        <h2 id="first-sync">First sync</h2>
+        <ol class="steps-list">
+          <li>Open <strong>Jira administration → Apps → <span data-app>Overtone</span></strong> as a Jira administrator. Check that the app can browse the source and administer each target.</li>
+          <li>Choose <strong>New Sync Rule</strong>. Pick a source and one to ten target projects, directly or via category membership. Exclude projects that should never receive changes.</li>
+          <li>Choose versions, components or both. Components require company-managed Jira projects. Use a literal, case-insensitive substring to filter names, or leave it blank to include all names.</li>
+          <li>Keep <strong>Skip if exists</strong> to protect unrelated same-name items. <strong>Link &amp; update</strong> lets a reviewed manual sync take ownership of a matching target and overwrite differing fields. After linking, future source changes update the mapped target.</li>
+          <li>Save the paused rule. Run <strong>Preview</strong>, inspect target projects, changed fields and conflicts, then confirm activation. Activation enables future events; it leaves existing records alone.</li>
+          <li>Run <strong>Preview</strong> again on the active rule and confirm the manual sync to apply the reviewed changes. A preview is single-use and expires after ten minutes. Refresh job status and inspect the audit log.</li>
+        </ol>
+
+        <h2 id="ongoing">Ongoing operation</h2>
+        <ul>
+          <li>Changes move from source to target only. Source deletion and merge events are ignored. Archive and release status are synchronized.</li>
+          <li>Target edits do not update the source. Preview and repair drift manually after adding a project to a category or changing a rule. Adding a category member enables future events without copying all previous items.</li>
+          <li>Saving an edit pauses the rule. To change the source, create a new rule. Older rules require review and resaving; rewrite old regular expressions as plain text. Previous mappings are not automatically trusted.</li>
+          <li>Jira-native components are supported. Removing a lead or clearing version dates may require manual edits; review unsupported fields in the preview. A new component without a copied lead uses the project default if its source would assign work to the component lead.</li>
+        </ul>
+
+        <h2 id="limits">Limits &amp; scope</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Limit</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Targets per rule</td><td>1 to 10 projects, chosen directly or by category</td></tr>
+              <tr><td>Rules per site</td><td>25</td></tr>
+              <tr><td>Preview size</td><td>At most 250 source item × target pairs, before the name filter. Reduce targets or entity types for larger projects.</td></tr>
+              <tr><td>Preview validity</td><td>Single use; expires after 10 minutes</td></tr>
+              <tr><td>Rule topology</td><td>Rules for the same entity type cannot chain or share a destination</td></tr>
+              <tr><td>Components</td><td>Jira-native components in company-managed projects</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Out of scope:</strong> version ordering, Jira issue synchronization, automatic deletion, and Compass components.</p>
+
+        <h2 id="stopping">Pausing &amp; removing</h2>
+        <p>
+          <strong>Pause</strong>, <strong>Cancel</strong> or <strong>Delete rule</strong> stops future work. An in-flight request may complete, and changes already applied in Jira remain. Deleting a rule drops its mappings and does not undo previous Jira edits. Capture original metadata before adopting existing records.
+        </p>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <h3>Missing source or target</h3>
+        <p>
+          A missing or inaccessible source never triggers a replacement from an old event. If a linked target disappears, inspect the conflict before reconnecting. Review permissions, category membership and the source filter.
+        </p>
+        <h3>Too many targets or overlapping rules</h3>
+        <p>
+          If project membership exceeds ten targets or conflicts with another rule, narrow the selection. A fresh preview checks the current configuration.
+        </p>
+        <h3>Interrupted repair</h3>
+        <p>
+          Refresh the job status. Cancel any remaining work, inspect the audit log, then preview again. Compare against Jira before approving changes.
+        </p>
+        <h3>Expired subscription</h3>
+        <p>
+          An expired subscription pauses synchronization. Administrators can still pause or delete rules, clear the audit log, and inspect or cancel jobs.
+        </p>
+        <p>Still stuck? <a href="../support/">Contact support</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../../../assets/logo.svg" alt="" width="26" height="26">
+        <div>
+          <p><span data-app>Overtone</span> is built by <a href="../../../">Ninth Harmonic</a>, an independent developer; not affiliated with or endorsed by Atlassian. Atlassian and Jira are trademarks of Atlassian Pty Ltd. © 2026 Ninth Harmonic.</p>
+          <p class="footer-note">No cookies · No analytics · No third-party requests · Static pages</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../../../apps/overtone/docs/">Admin guide</a>
+        <a href="../../../apps/overtone/privacy/">Privacy &amp; security</a>
+        <a href="../../../apps/overtone/support/">Support</a>
+        <a href="../../../apps/overtone/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
