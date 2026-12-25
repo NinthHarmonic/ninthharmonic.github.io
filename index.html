@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninth Harmonic</title>
+  <meta name="description" content="Ninth Harmonic is an independent engineering practice working across electronics, embedded systems, and software.">
+  <meta name="theme-color" content="#211820">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=3">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script>
+    // runs before the first paint so a saved light theme never flashes dark
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+  <script src="site.js?v=6" defer></script>
+</head>
+<body>
+  <canvas id="mark" aria-hidden="true"></canvas>
+  <button class="theme" type="button" aria-label="Light mode" title="Light mode">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 1.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg>
+  </button>
+
+  <main>
+    <section class="hero">
+      <button class="wave" type="button" aria-label="Pause highlight"></button>
+      <div class="name">
+        <h1>Ninth Harmonic</h1>
+        <a class="mail" href="mailto:admin@ninthharmonic.dev?subject=Project%20inquiry">
+          Email us about a project
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path class="rose" d="M2 14 14 2M3 2H14V13"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="unroll">
+      <div class="stage">
+        <div class="ribbon"></div>
+        <div class="areas">
+          <div class="area">
+            <button type="button" aria-pressed="false">Electronics</button>
+            <p>Analog and mixed-signal circuit design and PCB layout.</p>
+          </div>
+          <div class="area">
+            <button type="button" aria-pressed="false">Embedded systems</button>
+            <p>Firmware, instrumentation and communication protocols.</p>
+          </div>
+          <div class="area">
+            <button type="button" aria-pressed="false">Software</button>
+            <p>Small, self-contained tools and command-line utilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
